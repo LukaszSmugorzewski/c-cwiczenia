@@ -83,4 +83,22 @@ namespace WinFormsApp1
 
 }
 
+        {
+            var lista = new List<int>();
+            while (liczba > 1)
+            {
+                lista.Add(liczba % 2);
+                liczba /= 2;
+            }
 
+
+        }
+
+
+if rodzin != null
+costam costam rodzic = rodzic.prawo rodzic.lewo
+
+
+L=P  (najpierw sie wykonuje prawy, pozniej lewy_;
+
+rodzic = rodzic.prawy;
