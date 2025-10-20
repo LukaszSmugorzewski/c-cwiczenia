@@ -1,0 +1,86 @@
+=======================================================================Węzeł.cs===========================================================
+
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace WinFormsApp1
+{
+    internal class Węzeł
+    {
+        public Węzeł rodzic;
+        public Węzeł lewe;
+        public Węzeł prawe;
+        public int Wartość;
+
+        public Węzeł(int liczba)
+        {
+            this.Wartość = liczba;
+
+
+        }
+
+        Węzeł DodajDziecko(int liczba)
+        {
+
+            var dziecko = new Węzeł(liczba);
+            if (this.lewe == null)
+            {
+                this.lewe = dziecko;
+            }
+            else if (this.prawe == null)
+            {
+                this.prawe = dziecko;
+            }
+            else
+            {
+                throw new Exception("próbujesz dodac dziecko do rodzica które juz ma dwoje dzieci sry");
+            }
+
+            dziecko.rodzic = this;
+            return dziecko;
+        }
+
+
+
+    }
+
+
+
+}
+
+=======================================================================================================drzewo.cs==========================================================
+
+
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace WinFormsApp1
+{
+    internal class Drzewo
+    {
+        public Węzeł korzeń;
+        int liczbaElementów;
+
+
+        Węzeł Dodaj(int liczba)
+        {
+            this.liczbaElementów++;
+                if(this.korzeń == null)
+            {
+                return this.korzeń = new Węzeł(liczba);
+            }
+
+            var rodzic = this.ZnajdzRodzica();
+            return rodzic.DodajDziecko(liczba);
+        }
+    }
+
+}
+
+
